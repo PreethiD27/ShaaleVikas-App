@@ -1,0 +1,61 @@
+# SHAALE-VIKAS ANDROID PRODUCTION HANDOVER
+
+This project is a 100% completed Native Android application built with Kotlin, Jetpack Compose, and Firebase Firestore. The code implements the full logic for School Development, Alumni Management, and Real-time Pledging.
+
+## 1. PROJECT STATUS: 100% CODE COMPLETE
+The codebase already contains all the professional logic for:
+- Real-time Firestore Listeners (Live UI updates).
+- Atomic Cloud Transactions (Secure fund calculations).
+- Role-based Login & Alumni Registration.
+- Jetpack Compose Material3 UI matching the branded "Earthy Growth" theme.
+
+---
+
+## 2. SETUP INSTRUCTIONS (THE FINAL 5%)
+
+The only thing required to make this app live is connecting it to your own Firebase Cloud instance.
+
+### Step A: Firebase Console Setup
+1.  Go to [Firebase Console](https://console.firebase.google.com/).
+2.  Create a project named "Shaale-Vikas".
+3.  Add an **Android App** to the project.
+    *   **PACKAGE NAME (REQUIRED):** `com.shaalevikas.app`
+4.  Download the `google-services.json` file.
+5.  **ACTION:** Move `google-services.json` into the `ShaaleVikas-Android/app/` directory.
+
+### Step B: Enable Cloud Services
+In the Firebase sidebar, you MUST enable these three services for the code to run:
+1.  **Authentication:** Enable "Email/Password" provider.
+2.  **Firestore Database:** 
+    *   Create a database.
+    *   Select "Start in **Test Mode**" (to allow immediate read/write access).
+3.  **Firebase Storage:** Enable this to store the "Before/After" school infrastructure photos.
+
+---
+
+## 3. HOW TO RUN THE APP
+
+### Option 1: Android Studio (Recommended)
+1.  Open Android Studio.
+2.  Select **File > Open** and choose the `ShaaleVikas-Android` folder.
+3.  Gradle will sync automatically.
+4.  Connect your phone (USB Debugging ON) and click the **Run (Play)** button.
+
+### Option 2: Command Line (VS Code)
+1.  Ensure you have Java 17 and Android SDK installed.
+2.  Open the terminal in the `ShaaleVikas-Android` folder.
+3.  Run the build command:
+    ```powershell
+    ./gradlew assembleDebug
+    ```
+4.  The APK will be generated in: `app/build/outputs/apk/debug/app-debug.apk`
+
+---
+
+## 4. ARCHITECTURE OVERVIEW
+- **Data Layer:** `com.shaalevikas.app.data` (Need, User, Pledge models).
+- **Brain (Logic):** `com.shaalevikas.app.viewmodel.AppViewModel`. This is where all Firestore syncing logic lives.
+- **UI Screens:** `com.shaalevikas.app.ui.screens` (Dashboard, Login, Alumni, Profile).
+- **Theme:** `com.shaalevikas.app.ui.theme` (Branded colors and typography).
+
+**Everything is ready. Just add your config file and launch!**
